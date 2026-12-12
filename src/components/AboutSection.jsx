@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Code, Cpu, Layout, FileText, Send, Terminal } from "lucide-react";
 import { m, AnimatePresence, useScroll, useSpring } from "motion/react";
+import { PixelCyberDino } from "./PixelWorldSprites";
 
 const DISCIPLINE_CHAPTERS = [
     {
@@ -51,8 +52,22 @@ export const AboutSection = () => {
     };
 
     return (
-        <section id="about" className="py-24 px-4 relative">
-            <div className="container mx-auto max-w-5xl">
+        <section
+            id="about"
+            style={{ backgroundColor: "var(--zone-about)" }}
+            className="py-24 px-4 relative overflow-x-clip pixel-tile-arcade"
+        >
+            {/* Left-Edge 8-Bit Pixel Cyber-Dino Sprite (Tribute to TBD 8-bit reference) */}
+            <m.div
+                initial={{ x: -24, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                className="hidden xl:block absolute left-0 bottom-12 w-32 2xl:w-40 -translate-x-3 pointer-events-none z-0"
+            >
+                <PixelCyberDino className="w-full h-auto" />
+            </m.div>
+
+            <div className="container mx-auto max-w-5xl relative z-10">
                 {/* Section Header */}
                 <m.div
                     initial={{ opacity: 0, y: 18 }}
@@ -63,10 +78,10 @@ export const AboutSection = () => {
                     <div className="pixel-badge mb-3 text-primary">
                         [ PLAYER_PROFILE // DATA_SHEET ]
                     </div>
-                    <h2 className="text-3xl md:text-4xl font-bold font-pixel">
-                        ABOUT <span className="text-primary">&lt;ME&gt;</span>
+                    <h2 className="text-3xl md:text-4xl font-bold font-pixel text-foreground">
+                        ABOUT <span className="pixel-highlight">&lt;ME&gt;</span>
                     </h2>
-                    <p className="font-mono text-sm text-muted-foreground mt-3 max-w-xl mx-auto">
+                    <p className="font-mono text-sm text-foreground/85 font-medium mt-4 max-w-xl mx-auto">
                         Engineering philosophy, core technical pillars, and interactive operator dossier.
                     </p>
                 </m.div>
@@ -161,13 +176,19 @@ export const AboutSection = () => {
                                         </div>
 
                                         <p className="text-sm text-muted-foreground leading-relaxed">
-                                            Hello! I&apos;m Kas, a Software Engineering student passionate about building performant
-                                            web applications, game systems, and exploring modern frameworks.
+                                            Hello! I&apos;m Kas, a Software Engineering student passionate about building{" "}
+                                            <span className="px-1 bg-[#38e8ff]/45 dark:bg-primary/20 text-foreground font-semibold">
+                                                performant web applications
+                                            </span>
+                                            , game systems, and exploring modern frameworks.
                                         </p>
 
                                         <p className="text-sm text-muted-foreground leading-relaxed">
-                                            I love translating complex problems into snappy, user-centric software.
-                                            My technical interests span full-stack web platforms, machine learning pipelines,
+                                            I love translating complex problems into{" "}
+                                            <span className="px-1 bg-[#38e8ff]/45 dark:bg-primary/20 text-foreground font-semibold">
+                                                snappy, user-centric software
+                                            </span>
+                                            . My technical interests span full-stack web platforms, machine learning pipelines,
                                             and game development with Unity and web canvas engines.
                                         </p>
 
@@ -194,7 +215,7 @@ export const AboutSection = () => {
                                                         </div>
                                                         <div className="flex justify-between">
                                                             <span className="text-muted-foreground">MODE:</span>
-                                                            <span className="text-emerald-500 font-semibold">Open for July Intake</span>
+                                                            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Open for July Intake</span>
                                                         </div>
                                                     </div>
                                                 </m.div>
@@ -246,10 +267,10 @@ export const AboutSection = () => {
                     {/* Right Column: Scroll-Illuminated Circuit Rail + Staggered Discipline Chapters */}
                     <div ref={railRef} className="md:col-span-7 relative pl-6 sm:pl-8 space-y-7">
                         {/* Vertical Circuit Track */}
-                        <div className="absolute left-1.5 sm:left-2 top-3 bottom-3 w-[2px] bg-border/60" />
+                        <div className="absolute left-1.5 sm:left-2 top-3 bottom-3 w-[2px] bg-border/50" />
                         <m.div
                             style={{ scaleY: railScaleY }}
-                            className="absolute left-1.5 sm:left-2 top-3 bottom-3 w-[2px] bg-primary origin-top"
+                            className="absolute left-1.5 sm:left-2 top-3 bottom-3 w-[2px] bg-border dark:bg-primary origin-top"
                         />
 
                         {DISCIPLINE_CHAPTERS.map((chapter, idx) => {
@@ -263,7 +284,7 @@ export const AboutSection = () => {
                                         aria-hidden="true"
                                         className={`absolute -left-[22px] sm:-left-[28px] top-7 w-3 h-3 border-2 z-10 transition-colors ${
                                             isCurrent
-                                                ? "bg-primary border-border shadow-[0_0_8px_var(--primary)]"
+                                                ? "bg-[#38e8ff] dark:bg-primary border-border shadow-[2px_2px_0_0_var(--border)]"
                                                 : "bg-card border-border"
                                         }`}
                                     />
@@ -276,59 +297,57 @@ export const AboutSection = () => {
                                         viewport={{ once: true, margin: "-60px" }}
                                         transition={{ delay: idx * 0.08 }}
                                         whileHover={{ x: 5 }}
-                                        className={`pixel-box p-6 text-left relative overflow-hidden group transition-colors ${
-                                            isCurrent ? "border-primary" : ""
-                                        }`}
+                                        className="pixel-box p-6 text-left relative overflow-hidden group transition-colors"
                                     >
                                         {/* Subtle Radar Scan Beam on Hover */}
-                                    <div
-                                        aria-hidden="true"
-                                        className="radar-sweep-beam pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-transparent via-primary/10 to-transparent opacity-0"
-                                    />
-
-                                    {/* Chapter Top Meta Bar */}
-                                    <div className="flex items-center justify-between mb-3 font-mono text-[11px]">
-                                        <span className="font-pixel text-primary">
-                                            [CHAPTER_{chapter.id} // {chapter.code}]
-                                        </span>
-                                        <span
-                                            className={`w-2 h-2 transition-colors ${
-                                                isCurrent ? "bg-primary animate-pulse" : "bg-border"
-                                            }`}
-                                        />
-                                    </div>
-
-                                    <div className="flex items-start gap-4">
                                         <div
-                                            className={`p-2.5 border-2 transition-colors shrink-0 ${
-                                                isCurrent
-                                                    ? "bg-primary text-primary-foreground border-border"
-                                                    : "bg-primary/10 border-border text-primary"
-                                            }`}
-                                        >
-                                            <Icon className="h-5 w-5" />
-                                        </div>
-                                        <div className="space-y-3">
-                                            <h4 className="font-pixel text-base md:text-lg font-bold text-foreground group-hover:text-primary transition-colors">
-                                                {chapter.title}
-                                            </h4>
-                                            <p className="font-mono text-xs md:text-sm text-muted-foreground leading-relaxed">
-                                                {chapter.description}
-                                            </p>
+                                            aria-hidden="true"
+                                            className="radar-sweep-beam pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-transparent via-primary/10 to-transparent opacity-0"
+                                        />
 
-                                            {/* Capability Sub-Chips */}
-                                            <div className="flex flex-wrap gap-1.5 pt-1">
-                                                {chapter.metrics.map((metric) => (
-                                                    <span
-                                                        key={metric}
-                                                        className="font-mono text-[10px] px-2 py-0.5 bg-secondary border border-border text-foreground"
-                                                    >
-                                                        + {metric}
-                                                    </span>
-                                                ))}
+                                        {/* Chapter Top Meta Bar */}
+                                        <div className="flex items-center justify-between mb-3 font-mono text-[11px]">
+                                            <span className="font-pixel text-primary">
+                                                [CHAPTER_{chapter.id} // {chapter.code}]
+                                            </span>
+                                            <span
+                                                className={`w-2 h-2 transition-colors ${
+                                                    isCurrent ? "bg-primary animate-pulse" : "bg-border"
+                                                }`}
+                                            />
+                                        </div>
+
+                                        <div className="flex items-start gap-4">
+                                            <div
+                                                className={`p-2.5 border-2 transition-colors shrink-0 ${
+                                                    isCurrent
+                                                        ? "bg-primary text-primary-foreground border-border"
+                                                        : "bg-primary/10 border-border text-primary"
+                                                }`}
+                                            >
+                                                <Icon className="h-5 w-5" />
+                                            </div>
+                                            <div className="space-y-3">
+                                                <h4 className="font-pixel text-base md:text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                                                    {chapter.title}
+                                                </h4>
+                                                <p className="font-mono text-xs md:text-sm text-muted-foreground leading-relaxed">
+                                                    {chapter.description}
+                                                </p>
+
+                                                {/* Capability Sub-Chips */}
+                                                <div className="flex flex-wrap gap-1.5 pt-1">
+                                                    {chapter.metrics.map((metric) => (
+                                                        <span
+                                                            key={metric}
+                                                            className="font-mono text-[10px] px-2 py-0.5 bg-secondary border border-border text-foreground"
+                                                        >
+                                                            + {metric}
+                                                        </span>
+                                                    ))}
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
                                     </m.div>
                                 </div>
                             );

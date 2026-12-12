@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
   font-family: 'BlockCraft';
   src: url('/fonts/BlockCraft.otf') format('opentype');
@@ -65,8 +67,8 @@
 
 @layer base {
   :root {
-    /* 8-bit "Bone Time" & "Beach Episode" Palette */
-    --background: #fbf8ee;
+    /* 8-bit Multi-Biome Light Palette (Kizupi + OrcDev + Arcade Yellow/Black) */
+    --background: #d8effe;
     --foreground: #181226;
     --card: #ffffff;
     --card-foreground: #181226;
@@ -75,35 +77,73 @@
     --primary: #f26440;
     --primary-foreground: #ffffff;
 
-    --secondary: #eadecc;
+    --secondary: #f3eee3;
     --secondary-foreground: #181226;
 
     --muted: #ebe5d8;
-    --muted-foreground: #665e77;
+    --muted-foreground: #4f4761;
 
     --accent: #0d9488;
     --accent-foreground: #ffffff;
+
+    /* Distinct Section World Backgrounds (No single flat/gradient page background) */
+    --zone-hero: #d8effe;      /* Level 1: Overworld Sky Blue */
+    --zone-about: #ffe45e;     /* Level 2: Arcade Sunlit Gold (TBD style) */
+    --zone-skills: #c7f0d8;    /* Level 3: 8-Bit Meadow Turf (OrcDev / Kizupi style) */
+    --zone-projects: #e0d9ff;  /* Level 4: Cartridge Royal Lavender */
+    --zone-contact: #ffe2c8;   /* Level 5: Sunset Warm Sand */
+    --zone-footer: #120e21;    /* Finale: Pitch Arcade Obsidian */
+
+    --pixel-highlight-bg: #38e8ff;
+    --pixel-highlight-fg: #181226;
+
+    /* 8-Bit World Sprite Tokens (Light Mode) */
+    --dino-body: #181226;
+    --dino-eye: #ffe45e;
+    --cloud-outline: #181226;
+    --cloud-fill: #ffffff;
+    --cloud-shade: #b8e0fa;
+    --emblem-fill: rgba(24, 18, 38, 0.22);
   }
 
   .dark {
-    /* 8-bit "Deltarune / 12AM Spooky / 3D" Palette */
-    --background: #0c0a17;
+    /* 8-bit Multi-Biome Dark CRT Palette */
+    --background: #130e2e;
     --foreground: #f4f3ff;
     --card: #151129;
     --card-foreground: #f4f3ff;
-    --border: #383063;
+    --border: #3d346b;
 
     --primary: #22d3ee;
     --primary-foreground: #0c0a17;
 
-    --secondary: #1f1a3a;
+    --secondary: #201a3d;
     --secondary-foreground: #f4f3ff;
 
     --muted: #1c1735;
-    --muted-foreground: #9a94bd;
+    --muted-foreground: #a59fc9;
 
     --accent: #f43f5e;
     --accent-foreground: #ffffff;
+
+    /* Distinct Dark World Section Backgrounds */
+    --zone-hero: #130e2e;      /* Level 1: Midnight Cyber Indigo */
+    --zone-about: #07060c;     /* Level 2: Pitch Arcade Black (TBD style) */
+    --zone-skills: #071f1d;    /* Level 3: Deep Matrix Forest Turf */
+    --zone-projects: #1d1038;  /* Level 4: Deltarune Dark-World Plum */
+    --zone-contact: #1f0e24;   /* Level 5: Synth Dusk Burgundy */
+    --zone-footer: #050409;    /* Finale: Abyssal CRT Black */
+
+    --pixel-highlight-bg: #ffe45e;
+    --pixel-highlight-fg: #0c0a17;
+
+    /* 8-Bit World Sprite Tokens (Dark Mode) */
+    --dino-body: #ffe45e;
+    --dino-eye: #07060c;
+    --cloud-outline: #584c9c;
+    --cloud-fill: #292154;
+    --cloud-shade: #1c163d;
+    --emblem-fill: rgba(255, 228, 94, 0.35);
   }
 
   * {
@@ -236,13 +276,24 @@
   font-family: var(--font-blockcraft);
   font-size: 0.8rem;
   letter-spacing: 0.04em;
-  padding: 0.2rem 0.55rem;
-  border-width: 1px;
+  padding: 0.22rem 0.6rem;
+  border-width: 2px;
   border-style: solid;
   border-color: var(--border);
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--card);
+  color: var(--card-foreground);
   box-shadow: 2px 2px 0px 0px var(--border);
+}
+
+@utility pixel-highlight {
+  display: inline-block;
+  padding: 0.04em 0.32em;
+  background-color: var(--pixel-highlight-bg);
+  color: var(--pixel-highlight-fg);
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--border);
+  box-shadow: 3px 3px 0px 0px var(--border);
 }
 
 @utility pixel-input {
@@ -264,18 +315,72 @@
   box-shadow: 3px 3px 0px 0px var(--primary);
 }
 
-/* CRT Scanline & Retro Grid background */
+/* CRT Scanline & 8-Bit Multi-Zone Pixel Tile Textures */
 .retro-grid-bg {
   background-size: 32px 32px;
   background-image: 
-    linear-gradient(to right, rgba(120, 100, 160, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(120, 100, 160, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(24, 18, 38, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 18, 38, 0.08) 1px, transparent 1px);
 }
 
 .dark .retro-grid-bg {
   background-image: 
-    linear-gradient(to right, rgba(70, 60, 120, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(70, 60, 120, 0.22) 1px, transparent 1px);
+    linear-gradient(to right, rgba(110, 95, 190, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(110, 95, 190, 0.18) 1px, transparent 1px);
+}
+
+/* Zone 1: Overworld Sky Pixel Dot Matrix */
+.pixel-tile-sky {
+  image-rendering: pixelated;
+  background-size: 24px 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='2' height='2' fill='%23181226' fill-opacity='0.1'/%3E%3Crect x='14' y='14' width='2' height='2' fill='%23181226' fill-opacity='0.07'/%3E%3C/svg%3E");
+}
+.dark .pixel-tile-sky {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='2' height='2' fill='%2322d3ee' fill-opacity='0.16'/%3E%3Crect x='14' y='14' width='2' height='2' fill='%23f4f3ff' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+
+/* Zone 2: Arcade Staggered Pixel Dither Dots */
+.pixel-tile-arcade {
+  image-rendering: pixelated;
+  background-size: 20px 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2' fill='%23181226' fill-opacity='0.11'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%23181226' fill-opacity='0.11'/%3E%3C/svg%3E");
+}
+.dark .pixel-tile-arcade {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2' fill='%23ffe45e' fill-opacity='0.1'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%2322d3ee' fill-opacity='0.1'/%3E%3C/svg%3E");
+}
+
+/* Zone 3: 8-Bit RPG Meadow Turf Tile (OrcDev / Kizupi tribute) */
+.pixel-tile-turf {
+  image-rendering: pixelated;
+  background-size: 48px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' shape-rendering='crispEdges'%3E%3Crect x='6' y='10' width='3' height='3' fill='%230d7a5f' fill-opacity='0.22'/%3E%3Crect x='9' y='13' width='3' height='3' fill='%230d7a5f' fill-opacity='0.22'/%3E%3Crect x='12' y='10' width='3' height='3' fill='%230d7a5f' fill-opacity='0.22'/%3E%3Crect x='30' y='32' width='3' height='3' fill='%230d7a5f' fill-opacity='0.2'/%3E%3Crect x='33' y='35' width='3' height='3' fill='%230d7a5f' fill-opacity='0.2'/%3E%3Crect x='36' y='32' width='3' height='3' fill='%230d7a5f' fill-opacity='0.2'/%3E%3Crect x='39' y='35' width='3' height='3' fill='%230d7a5f' fill-opacity='0.16'/%3E%3C/svg%3E");
+}
+.dark .pixel-tile-turf {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' shape-rendering='crispEdges'%3E%3Crect x='6' y='10' width='3' height='3' fill='%2310b981' fill-opacity='0.22'/%3E%3Crect x='9' y='13' width='3' height='3' fill='%2310b981' fill-opacity='0.22'/%3E%3Crect x='12' y='10' width='3' height='3' fill='%2310b981' fill-opacity='0.22'/%3E%3Crect x='30' y='32' width='3' height='3' fill='%2322d3ee' fill-opacity='0.16'/%3E%3Crect x='33' y='35' width='3' height='3' fill='%2322d3ee' fill-opacity='0.16'/%3E%3Crect x='36' y='32' width='3' height='3' fill='%2322d3ee' fill-opacity='0.16'/%3E%3C/svg%3E");
+}
+
+/* Zone 4: Cartridge Blueprint Pixel Grid */
+.pixel-tile-cartridge {
+  image-rendering: pixelated;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(24, 18, 38, 0.09) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(24, 18, 38, 0.09) 2px, transparent 2px);
+}
+.dark .pixel-tile-cartridge {
+  background-image: 
+    linear-gradient(to right, rgba(168, 139, 250, 0.13) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(168, 139, 250, 0.13) 2px, transparent 2px);
+}
+
+/* Zone 5: Comms Radar Pixel Crosshairs */
+.pixel-tile-radar {
+  image-rendering: pixelated;
+  background-size: 36px 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' shape-rendering='crispEdges'%3E%3Crect x='17' y='14' width='2' height='8' fill='%23181226' fill-opacity='0.12'/%3E%3Crect x='14' y='17' width='8' height='2' fill='%23181226' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+.dark .pixel-tile-radar {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' shape-rendering='crispEdges'%3E%3Crect x='17' y='14' width='2' height='8' fill='%23f43f5e' fill-opacity='0.18'/%3E%3Crect x='14' y='17' width='8' height='2' fill='%23f43f5e' fill-opacity='0.18'/%3E%3C/svg%3E");
 }
 
 .retro-scanlines {

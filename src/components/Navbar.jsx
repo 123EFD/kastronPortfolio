@@ -70,9 +70,9 @@ export const Navbar = () => {
     return (
         <nav
             className={cn(
-                "fixed top-0 left-0 w-full z-50 transition-all duration-200 border-b-2 border-border bg-background/90 backdrop-blur-md",
+                "fixed top-0 left-0 w-full z-50 transition-all duration-200 border-b-2 border-border bg-card/95 backdrop-blur-md",
                 isScrolled
-                    ? "py-2.5 shadow-[0_4px_0_0_rgba(0,0,0,0.1)] dark:shadow-[0_4px_0_0_rgba(0,0,0,0.5)]"
+                    ? "py-2.5 shadow-[0_4px_0_0_rgba(0,0,0,0.12)] dark:shadow-[0_4px_0_0_rgba(0,0,0,0.5)]"
                     : "py-3.5"
             )}
         >

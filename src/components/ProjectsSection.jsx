@@ -375,7 +375,11 @@ const ProjectCartridge = ({ project, index }) => {
 
 export const ProjectsSection = () => {
     return (
-        <section id="projects" className="py-24 px-4 relative">
+        <section
+            id="projects"
+            style={{ backgroundColor: "var(--zone-projects)" }}
+            className="py-24 px-4 relative pixel-tile-cartridge"
+        >
             <div className="container mx-auto max-w-5xl">
                 {/* Section Header */}
                 <m.div
@@ -387,10 +391,10 @@ export const ProjectsSection = () => {
                     <div className="pixel-badge mb-3 text-primary">
                         [ DEPLOYED_SOFTWARE // QUEST_LOG ]
                     </div>
-                    <h2 className="text-3xl md:text-4xl font-bold font-pixel">
-                        FEATURED <span className="text-primary">&lt;PROJECTS&gt;</span>
+                    <h2 className="text-3xl md:text-4xl font-bold font-pixel text-foreground">
+                        FEATURED <span className="pixel-highlight">&lt;PROJECTS&gt;</span>
                     </h2>
-                    <p className="font-mono text-sm text-muted-foreground mt-3 max-w-xl mx-auto">
+                    <p className="font-mono text-sm text-foreground/85 font-medium mt-4 max-w-xl mx-auto">
                         Production applications, experimental prototypes, and interactive systems built from scratch.
                     </p>
                 </m.div>

@@ -126,7 +126,11 @@ export const SkillsSection = () => {
             : skills.filter((s) => s.category === catId).length;
 
     return (
-        <section id="skills" className="py-24 px-4 relative">
+        <section
+            id="skills"
+            style={{ backgroundColor: "var(--zone-skills)" }}
+            className="py-24 px-4 relative pixel-tile-turf"
+        >
             <div className="container mx-auto max-w-5xl">
                 {/* Section Header */}
                 <m.div
@@ -138,10 +142,10 @@ export const SkillsSection = () => {
                     <div className="pixel-badge mb-3 text-primary">
                         [ INVENTORY_MATRIX // TECH_TREE ]
                     </div>
-                    <h2 className="text-3xl md:text-4xl font-bold font-pixel">
-                        SKILLS &amp; <span className="text-primary">&lt;LOADOUT&gt;</span>
+                    <h2 className="text-3xl md:text-4xl font-bold font-pixel text-foreground">
+                        SKILLS &amp; <span className="pixel-highlight">&lt;LOADOUT&gt;</span>
                     </h2>
-                    <p className="font-mono text-sm text-muted-foreground mt-3 max-w-lg mx-auto">
+                    <p className="font-mono text-sm text-foreground/85 font-medium mt-4 max-w-lg mx-auto">
                         Equipped tools, frameworks, and runtime environments deployed across production &amp; side projects.
                     </p>
                 </m.div>
@@ -158,7 +162,7 @@ export const SkillsSection = () => {
                                     "relative pixel-btn text-xs py-1.5 px-3 font-pixel uppercase transition-colors overflow-hidden",
                                     isActive
                                         ? "text-primary-foreground border-border"
-                                        : "bg-secondary text-foreground hover:text-primary"
+                                        : "bg-card text-foreground hover:text-primary"
                                 )}
                             >
                                 {isActive && (

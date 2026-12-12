@@ -11,7 +11,7 @@ export const StatusMarquee = () => {
 
     return (
         <div
-            className="marquee-wrapper relative z-10 w-full border-y-2 border-border bg-secondary/90 py-2.5 overflow-hidden select-none"
+            className="marquee-wrapper relative z-20 w-full border-y-4 border-[#181226] dark:border-border bg-[#181226] dark:bg-[#0d0a1c] text-[#fbf8ee] py-3 overflow-hidden select-none"
             aria-label="Current availability and stack highlights"
         >
             <div className="animate-marquee flex items-center">
@@ -20,13 +20,13 @@ export const StatusMarquee = () => {
                         key={`${item.badge}-${index}`}
                         className="flex items-center gap-3 px-5 whitespace-nowrap"
                     >
-                        <span className="font-pixel text-[11px] px-1.5 py-0.5 bg-primary/15 border border-primary/50 text-primary">
+                        <span className="font-pixel text-[11px] px-2 py-0.5 bg-[#ffe45e] text-[#181226] font-bold">
                             [{item.badge}]
                         </span>
-                        <span className="font-mono text-xs font-semibold tracking-wider text-foreground">
+                        <span className="font-mono text-xs font-semibold tracking-wider text-[#fbf8ee]">
                             {item.text}
                         </span>
-                        <span className="font-pixel text-xs text-accent ml-2" aria-hidden="true">
+                        <span className="font-pixel text-xs text-[#38e8ff] ml-2" aria-hidden="true">
                             ◆
                         </span>
                     </div>

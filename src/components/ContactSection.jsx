@@ -3,6 +3,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useEffect, useState } from "react";
 import { m, AnimatePresence } from "motion/react";
 import { DiscordIcon, XIcon, LinkedInIcon } from "./UI/customIcon";
+import { PixelArcadeEmblem } from "./PixelWorldSprites";
 
 const BURST_VECTORS = [
     { x: -18, y: -16, color: "bg-primary" },
@@ -54,8 +55,15 @@ export const ContactSection = () => {
     };
 
     return (
-        <section id="contact" className="py-24 px-4 relative">
-            <div className="container mx-auto max-w-5xl">
+        <section
+            id="contact"
+            style={{ backgroundColor: "var(--zone-contact)" }}
+            className="py-24 px-4 relative overflow-hidden pixel-tile-radar"
+        >
+            {/* Decorative 8-Bit Arcade Emblem in Bottom-Right Margin */}
+            <PixelArcadeEmblem className="hidden xl:block absolute right-8 bottom-8 w-28 h-24 z-0" />
+
+            <div className="container mx-auto max-w-5xl relative z-10">
                 {/* Section Header */}
                 <m.div
                     initial={{ opacity: 0, y: 18 }}
@@ -66,10 +74,10 @@ export const ContactSection = () => {
                     <div className="pixel-badge mb-3 text-primary">
                         [ COMMUNICATIONS &amp; STATUS // FREQ: 2026 ]
                     </div>
-                    <h2 className="text-3xl md:text-4xl font-bold font-pixel">
-                        STATUS &amp; <span className="text-primary">&lt;CONNECT&gt;</span>
+                    <h2 className="text-3xl md:text-4xl font-bold font-pixel text-foreground">
+                        STATUS &amp; <span className="pixel-highlight">&lt;CONNECT&gt;</span>
                     </h2>
-                    <p className="font-mono text-sm text-muted-foreground mt-3 max-w-xl mx-auto">
+                    <p className="font-mono text-sm text-foreground/85 font-medium mt-4 max-w-xl mx-auto">
                         Current career objectives, active availability, and verified communication channels.
                     </p>
                 </m.div>
