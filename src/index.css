@@ -293,3 +293,109 @@
   );
   background-size: 100% 4px;
 }
+
+/* View Transition API: Crisp CRT Scanline Shutter Wipe */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: crt-theme-wipe 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes crt-theme-wipe {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+/* Kinetic 8-Bit Marquee Ticker */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Floating Ambient Pixel Motes */
+@keyframes pixel-mote-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--mote-drift, 14px), -140px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-pixel-mote {
+  animation: pixel-mote-rise var(--mote-duration, 9s) steps(24, end) infinite;
+  animation-delay: var(--mote-delay, 0s);
+}
+
+/* Radar Scanline Beam for Cards */
+@keyframes radar-beam-sweep {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(380%);
+    opacity: 0;
+  }
+}
+
+.group:hover .radar-sweep-beam {
+  animation: radar-beam-sweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Accessibility: Reduced Motion Guardrails */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-pixel-mote,
+  .group:hover .radar-sweep-beam {
+    animation: none !important;
+  }
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
